@@ -220,7 +220,7 @@ struct ARGS
 				if ((i + 1) == argc)
 					PrintHelp(argv[0]);
 
-				if (argv[i + 1][0] != '-')
+				if (argv[i + 1][0] != '-' && strlen(argv[i + 1]) < sizeof(input))
 					strcpy(input, argv[i+1]);
 				else
 					PrintHelp(argv[0]);
@@ -234,7 +234,7 @@ struct ARGS
 				if ((i + 1) == argc)
 					PrintHelp(argv[0]);
 
-				if (argv[i + 1][0] != '-')
+				if (argv[i + 1][0] != '-' && strlen(argv[i + 1]) < sizeof(output))
 					strcpy(output, argv[i + 1]);
 				else
 					PrintHelp(argv[0]);
